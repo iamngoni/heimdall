@@ -37,7 +37,9 @@ async fn repo_add_forms_keep_native_submit_fallbacks() {
         assert!(body.contains("hx-post=\"/api/repos/import\""));
     }
 
-    let add_pages = [include_str!("../templates/themes/heimdall/pages/repo_new.html")];
+    let add_pages = [include_str!(
+        "../templates/themes/heimdall/pages/repo_new.html"
+    )];
     for body in add_pages {
         assert!(body.contains("action=\"/api/repos\""));
         assert!(body.contains("action=\"/api/repos/upload\""));

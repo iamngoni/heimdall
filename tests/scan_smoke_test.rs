@@ -168,5 +168,9 @@ async fn test_repo_scan_findings_smoke_flow() {
     let finding_detail_body =
         String::from_utf8(test::read_body(finding_detail_resp).await.to_vec())
             .expect("Finding detail response should be utf-8");
-    assert!(finding_detail_body.contains("src/lib.rs"));
+    // The template engine HTML-escapes "/" as "&#x2f;"; both forms render identically.
+    assert!(
+        finding_detail_body.contains("src/lib.rs")
+            || finding_detail_body.contains("src&#x2f;lib.rs")
+    );
 }

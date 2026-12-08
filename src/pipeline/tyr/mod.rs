@@ -2176,11 +2176,7 @@ fn normalize_stride(values: Vec<String>) -> Vec<String> {
     values
         .into_iter()
         .filter_map(|value| {
-            let normalized = value
-                .trim()
-                .to_ascii_lowercase()
-                .replace(' ', "_")
-                .replace('-', "_");
+            let normalized = value.trim().to_ascii_lowercase().replace([' ', '-'], "_");
             match normalized.as_str() {
                 "spoofing" | "s" => Some("spoofing".to_string()),
                 "tampering" | "t" => Some("tampering".to_string()),

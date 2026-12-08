@@ -142,7 +142,7 @@ async fn main() -> anyhow::Result<()> {
 
         let ct = CancellationToken::new();
         let mut server_config = StreamableHttpServerConfig::default();
-        server_config.stateful_mode = true;
+        server_config.legacy_session_mode = true;
         server_config.cancellation_token = ct.child_token();
 
         let service: StreamableHttpService<HeimdallMcp, LocalSessionManager> =
