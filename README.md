@@ -59,7 +59,7 @@ git clone https://github.com/iamngoni/heimdall.git
 cd heimdall
 
 # 2. Start Postgres
-docker compose -f docker-compose.dev.yml up -d
+docker compose -f docker-compose.dev.yaml up -d
 
 # 3. Configure environment
 cp .env.example .env
@@ -132,7 +132,7 @@ sudo systemctl start postgresql
 
 **Or use Docker** (recommended for dev):
 ```bash
-docker compose -f docker-compose.dev.yml up -d
+docker compose -f docker-compose.dev.yaml up -d
 ```
 
 ### Install Docker (optional, for Garmr sandbox)
@@ -157,7 +157,7 @@ git clone https://github.com/iamngoni/heimdall.git
 cd heimdall
 
 # Start Postgres (pick one)
-docker compose -f docker-compose.dev.yml up -d          # Option A: Docker
+docker compose -f docker-compose.dev.yaml up -d          # Option A: Docker
 createdb heimdall                                         # Option B: Local Postgres
 
 # Configure
@@ -348,7 +348,7 @@ Current state:
 
 ```bash
 # Start database
-docker compose -f docker-compose.dev.yml up -d
+docker compose -f docker-compose.dev.yaml up -d
 
 # Run with hot logging (schema applied automatically)
 RUST_LOG=debug cargo run --bin heimdall
@@ -758,7 +758,7 @@ heimdall/
 ├── Cargo.toml
 ├── Dockerfile
 ├── docker-compose.yml          # Production stack
-├── docker-compose.dev.yml      # Dev database only
+├── docker-compose.dev.yaml      # Dev database only
 └── .env.example                # Configuration template
 ```
 
