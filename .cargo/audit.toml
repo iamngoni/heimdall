@@ -5,4 +5,19 @@
 # and `cargo tree -i sqlx-mysql` / `cargo tree -i rsa` show no active path.
 # There is no fixed rsa release for this advisory, so we keep it ignored until
 # sqlx can derive FromRow/Type without locking optional MySQL dependencies.
-ignore = ["RUSTSEC-2023-0071"]
+#
+# RUSTSEC-2026-0459 (libsqlite3-sys 0.30): same situation as above via sqlx's
+# optional SQLite driver; `cargo tree -i libsqlite3-sys` shows no active path.
+#
+# RUSTSEC-2026-0594 (cookie 0.16) and RUSTSEC-2026-0258 (h2 0.3) come only from
+# actix-web/actix-http 4.21, the latest 4.x release; no fixed actix line exists.
+# cookie: the advisory affects private (encrypted) jars in forked processes;
+# Heimdall uses no private jars and never forks. h2: Heimdall binds plain
+# HTTP/1.1 (no TLS/ALPN, no h2c), so actix's HTTP/2 path is unreachable.
+# Remove these once actix-web ships cookie >=0.18.3 and h2 >=0.4.16.
+ignore = [
+    "RUSTSEC-2023-0071",
+    "RUSTSEC-2026-0459",
+    "RUSTSEC-2026-0594",
+    "RUSTSEC-2026-0258",
+]

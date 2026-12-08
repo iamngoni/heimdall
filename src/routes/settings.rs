@@ -522,11 +522,13 @@ async fn clear_disconnected_provider_preferences(
     Ok(())
 }
 
-fn required_openai_compatible_model(model: Option<&str>) -> Result<String, HttpResponse> {
+fn required_openai_compatible_model(model: Option<&str>) -> Result<String, Box<HttpResponse>> {
     let Some(model) = model.map(str::trim).filter(|model| !model.is_empty()) else {
-        return Err(HttpResponse::BadRequest().json(ApiResponse::<()>::error(
-            400,
-            "Model is required for OpenAI-compatible providers. Use the id from /v1/models.",
+        return Err(Box::new(HttpResponse::BadRequest().json(
+            ApiResponse::<()>::error(
+                400,
+                "Model is required for OpenAI-compatible providers. Use the id from /v1/models.",
+            ),
         )));
     };
     Ok(model.to_string())
@@ -1422,7 +1424,7 @@ async fn create_api_key(
     let custom_model = if provider == ProviderKind::OpenAiCompatible.as_str() {
         match required_openai_compatible_model(body.model.as_deref()) {
             Ok(model) => Some(model),
-            Err(response) => return response,
+            Err(response) => return *response,
         }
     } else {
         None
@@ -1668,7 +1670,7 @@ async fn test_connection(req: HttpRequest, body: web::Json<TestConnectionRequest
         "openai" => "gpt-4o-mini".to_string(),
         "openai_compatible" => match required_openai_compatible_model(body.model.as_deref()) {
             Ok(model) => model,
-            Err(response) => return response,
+            Err(response) => return *response,
         },
         "xai" => "grok-4.3".to_string(),
         "ollama" => "llama3.2".to_string(),

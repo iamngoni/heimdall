@@ -2260,8 +2260,8 @@ impl HeimdallMcp {
 
 #[tool_handler]
 impl ServerHandler for HeimdallMcp {
-    fn get_info(&self) -> ServerInfo {
-        ServerInfo::new(ServerCapabilities::builder().enable_tools().build()).with_instructions(
+    fn get_info(&self) -> ServerConfig {
+        ServerConfig::new(ServerCapabilities::builder().enable_tools().build()).with_instructions(
             "Heimdall is an agentic security scanner for source code repositories. \
              Use these tools to import repositories, queue scans, inspect scan history and audit trails, \
              review findings, manage issue creation, update threat models, and manage stored AI provider keys.",

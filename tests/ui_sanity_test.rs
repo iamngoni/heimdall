@@ -37,7 +37,9 @@ async fn repo_add_forms_keep_native_submit_fallbacks() {
         assert!(body.contains("hx-post=\"/api/repos/import\""));
     }
 
-    let add_pages = [include_str!("../templates/themes/heimdall/pages/repo_new.html")];
+    let add_pages = [include_str!(
+        "../templates/themes/heimdall/pages/repo_new.html"
+    )];
     for body in add_pages {
         assert!(body.contains("action=\"/api/repos\""));
         assert!(body.contains("action=\"/api/repos/upload\""));
@@ -445,7 +447,7 @@ async fn test_dashboard_repos_and_finding_detail_regressions_stay_fixed() {
     assert_eq!(repos_resp.status(), StatusCode::OK);
     let repos_body = String::from_utf8(test::read_body(repos_resp).await.to_vec())
         .expect("Repos page should render utf-8");
-    assert!(repos_body.contains("repo-search"));
+    assert!(repos_body.contains("id=\"repo-filter\""));
     assert!(repos_body.contains("row.classList.toggle('hidden'"));
     assert!(repos_body.contains(&repo.name));
 
@@ -491,7 +493,8 @@ async fn test_dashboard_repos_and_finding_detail_regressions_stay_fixed() {
     assert_eq!(finding_resp.status(), StatusCode::OK);
     let finding_body = String::from_utf8(test::read_body(finding_resp).await.to_vec())
         .expect("Finding detail page should render utf-8");
-    assert!(finding_body.contains("Suggested Fix"));
-    assert!(finding_body.contains("no repository write-back recorded"));
-    assert!(finding_body.contains("Marked applied in Heimdall"));
+    // Copy follows the single-theme redesign (3067f1d).
+    assert!(finding_body.contains("Suggested patch"));
+    assert!(finding_body.contains("id=\"mark-applied-btn\""));
+    assert!(finding_body.contains("Mark applied in Heimdall"));
 }
