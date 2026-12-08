@@ -1,5 +1,5 @@
 # Local development services for Heimdall
-# Usage: docker compose -f docker-compose.dev.yml up -d
+# Usage: docker compose -f docker-compose.dev.yaml up -d
 #
 # This starts only the backing services (Postgres) needed for local dev.
 # Run the Heimdall app itself via `cargo run` on the host.

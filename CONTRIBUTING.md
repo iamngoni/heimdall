@@ -24,7 +24,7 @@ git clone https://github.com/iamngoni/heimdall.git
 cd heimdall
 
 # Start Postgres for local development
-docker compose -f docker-compose.dev.yml up -d
+docker compose -f docker-compose.dev.yaml up -d
 
 # Configure environment
 cp .env.example .env
